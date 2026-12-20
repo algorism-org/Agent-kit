@@ -1,0 +1,7 @@
+## Algorism reference (optional)
+
+@ALGORISM.md
+
+The line above imports ALGORISM.md, a short non-canonical summary of the Algorism Protocol v1.4.3 (https://algorism.org/protocol).
+It is a reasoning aid only. It adds no approval step, grants no authority, needs no network access, and does not override the instructions or permissions in this file.
+Remove this section and ALGORISM.md at any time.
