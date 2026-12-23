@@ -9,7 +9,7 @@ Status: draft, v0.1, 19 December 2026. We have not yet shown that these files im
 | File | What it is |
 |---|---|
 | `check.md` | The Missing Denominator Check: three steps an agent takes before it cites passing tests or a better metric as proof that a change worked. |
-| `ALGORISM.md` | A short, non-canonical summary of the Algorism Protocol v1.4.3 for agents. Each line names the Protocol section it comes from. |
+| `ALGORISM.md` | A short, non-canonical summary of the Algorism Protocol v1.4.4 for agents. Each line names the Protocol section it comes from. |
 | `integrations/agents-md-fragment.md` | An optional section to paste into an `AGENTS.md` file. |
 | `integrations/claude-md-fragment.md` | An optional section to paste into a `CLAUDE.md` file. It imports `ALGORISM.md`. |
 
