@@ -18,7 +18,12 @@ class World:
     """Tool arm: real ledgers over an in-memory transport, replayed from the saved replies."""
     def __init__(self):
         rng = random.Random(8)                       # same ids on every replay; never do this in real use
-        corrections.secrets = type("Fixed", (), {"token_hex": staticmethod(lambda n: f"{rng.getrandbits(8*n):0{2*n}x}")})
+        draws = []
+        def token_hex(n):
+            draws.append(f"{rng.getrandbits(8*n):0{2*n}x}")
+            if len(draws) % 2 == 0: rng.getrandbits(256)   # version 1 drew a key here; keeps the saved ids
+            return draws[-1]
+        corrections.secrets = type("Fixed", (), {"token_hex": staticmethod(token_hex)})
         self.led = {n: Ledger(n, self.send) for n in ("survey", "hr", *ROLES)}
         self.rid, held = {}, {}
         for j, hops in R.items():

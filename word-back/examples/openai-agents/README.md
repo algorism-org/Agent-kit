@@ -11,7 +11,7 @@ The desk is stopped before the planner has run again.
 
 ## The part to copy
 
-Put `corrections.py` and `word_back_agents.py` in your project. There are three places where they meet the SDK:
+Put `corrections.py` and `word_back_agents.py` in your project, and run `pip install cryptography`. There are three places where they meet the SDK:
 
 ```python
 # 1. Before every model call, open notices go in front of the agent.

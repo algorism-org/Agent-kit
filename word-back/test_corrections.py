@@ -1,6 +1,7 @@
 """python3 -m unittest -v     Plumbing tests. They show delivery and safety rules, not model behaviour."""
-import json, os, stat, tempfile, unittest
-from corrections import Ledger, Unsettled, plain, render, MAX_TEXT
+import json, os, sqlite3, stat, tempfile, unittest
+import corrections
+from corrections import Ledger, Unsettled, plain, render, signed_by, MAX_TEXT
 
 
 class Net:
@@ -134,7 +135,7 @@ class Attacks(unittest.TestCase):
 
     def test_forged_and_altered_notices_are_ignored(self):
         rid = held(self.b)
-        fake = {"type": "notice", "id": rid, "seq": 9, "in_doubt": False, "mac": "00",
+        fake = {"type": "notice", "id": rid, "seq": 9, "in_doubt": False, "sig": "00",
                 "correction": {"n": 1, "was_wrong": "x", "now": "0", "still_right": "", "unverified": ""}}
         self.assertIn("ignored", self.b.receive(fake))
         self.a.share(["x"], result=self.r)                     # another recipient of the same result
@@ -145,6 +146,48 @@ class Attacks(unittest.TestCase):
         bad = json.loads(json.dumps(real)); bad["seq"] = 99; bad["correction"]["now"] = "0 units"
         self.assertIn("ignored", self.b.receive(bad))
         self.assertEqual(self.b.open_notices()[0]["correction"]["now"], "80 units")
+
+    def delivery(self):
+        """What someone who can read, but not change, the original delivery would see."""
+        self.net.log.clear(); self.vans = self.a.share(["b"], "7 vans", based_on=[])
+        return [m for to, m in self.net.log if m["type"] == "result"][0]
+
+    def test_reading_the_delivery_is_not_enough_to_forge_a_notice(self):
+        d = self.delivery()
+        fake = {"type": "notice", "id": d["id"], "seq": 9, "in_doubt": True, "correction": None}
+        for key in (d["verify_key"], corrections._new_key()[0]):
+            self.assertIn("ignored", self.b.receive(corrections._sign(fake, key)))
+        self.assertEqual(self.b.open_notices(), [])
+
+    def test_reading_the_delivery_is_not_enough_to_forge_an_answer(self):
+        self.a.correct(self.r, "miscounted", now="80 units")
+        key, public = corrections._new_key()
+        fake = {"type": "answer", "id": held(self.b), "seq": 9, "n": 1, "outcome": "redone",
+                "note": "", "verify_key": public}
+        self.assertIn("ignored", self.a.receive(corrections._sign(fake, key)))
+        self.assertEqual(self.a.outstanding(self.r), {"b": "received, not yet answered"})
+
+    def test_limit_with_no_receipt_the_first_answer_is_believed(self):
+        """Not a protection: this records what the tool cannot do. See README.md."""
+        self.net.down.add("a"); d = self.delivery(); self.net.down.clear()   # b's receipt is lost
+        key, public = corrections._new_key()
+        fake = {"type": "answer", "id": d["id"], "seq": 0, "n": 0, "outcome": None, "note": "",
+                "verify_key": public}
+        self.assertEqual(self.a.receive(corrections._sign(fake, key)), "answer")
+
+    def test_a_third_party_with_the_delivery_can_check_a_notice(self):
+        d = self.delivery(); self.a.correct(self.vans, "x", now="8")
+        notice = [m for to, m in self.net.log if m["type"] == "notice"][0]
+        self.assertTrue(signed_by(notice, d["verify_key"]))
+        self.assertFalse(signed_by({**notice, "seq": 2}, d["verify_key"]))
+        answer = [m for to, m in self.net.log if m["type"] == "answer"][-1]
+        self.assertFalse(signed_by(answer, d["verify_key"]))      # the recipient has its own key
+
+    def test_a_file_from_version_1_is_refused(self):
+        with tempfile.TemporaryDirectory() as t:
+            p = os.path.join(t, "old.db"); c = sqlite3.connect(p)
+            c.execute("CREATE TABLE results(id TEXT)"); c.commit(); c.close()
+            with self.assertRaises(ValueError): Ledger("a", self.net.send, p)
 
     def test_recipients_are_not_told_about_each_other(self):
         self.a.share(["x"], result=self.r); self.a.correct(self.r, "miscounted", now="80 units")
@@ -188,8 +231,8 @@ class Attacks(unittest.TestCase):
         deep = x = {}
         for _ in range(5000): x["k"] = {}; x = x["k"]
         rid = held(self.b)
-        for m in (None, [], {}, {"id": 1}, {"id": rid, "type": "notice"}, {"id": rid, "type": "notice", "mac": "é"},
-                  {"id": "z", "type": "result", "from": "\ud800", "body": "", "key": ""},
+        for m in (None, [], {}, {"id": 1}, {"id": rid, "type": "notice"}, {"id": rid, "type": "notice", "sig": "é"},
+                  {"id": "z", "type": "result", "from": "\ud800", "body": "", "verify_key": ""},
                   {"id": rid, "type": "notice", "correction": deep}, {"id": "q", "type": "answer"}):
             self.assertIn("ignored", self.b.receive(m))
 

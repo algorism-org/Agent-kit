@@ -1,6 +1,6 @@
 """Word Back: send a correction to every agent that received a wrong result.
 
-One file, standard library only (Python 3.9+). Each agent keeps its own Ledger.
+One file (Python 3.9+). Needs the `cryptography` package for signatures. Each agent keeps its own Ledger.
 There is no server and no shared log: a Ledger knows only who gave it a result and
 whom it passed a result to, so a correction travels back along the path the result took.
 
@@ -21,18 +21,24 @@ dict that survives JSON. Raise an exception if it could not be sent.
 
 MIT licence, The Great Unplugging Inc. (Algorism). Not thread-safe: use one Ledger from one thread. See README.md for what this cannot do.
 """
-import hashlib, hmac, json, os, secrets, sqlite3, time
+import json, os, secrets, sqlite3, time
+
+from cryptography.exceptions import InvalidSignature
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey, Ed25519PublicKey
 
 OUTCOMES = ("redone", "unaffected", "too_late", "declined")
 MAX_TEXT = 4000   # characters in any one field of a notice
+FORMAT = 2        # 1 used a shared secret key. Files and messages of the two do not mix
 
 _SCHEMA = """
 CREATE TABLE IF NOT EXISTS results(      -- results I hold, mine and other agents'
-  id TEXT PRIMARY KEY, mine INT, sender TEXT, body TEXT, key TEXT, basis TEXT,
+  id TEXT PRIMARY KEY, mine INT, sender TEXT, body TEXT, basis TEXT,
+  verify_key TEXT, sign_key TEXT,        -- to check the sender's notices; to sign my answers
   seq INT DEFAULT 0, in_doubt INT DEFAULT 0, n INT DEFAULT 0, correction TEXT,
   answered INT DEFAULT 0, at REAL);
 CREATE TABLE IF NOT EXISTS deliveries(   -- whom I passed my results to
-  id TEXT PRIMARY KEY, result TEXT, recipient TEXT, key TEXT, since INT,
+  id TEXT PRIMARY KEY, result TEXT, recipient TEXT, since INT,
+  sign_key TEXT, verify_key TEXT,        -- to sign my notices; to check their answers
   got INT DEFAULT 0, outcome TEXT, outcome_n INT DEFAULT 0, note TEXT);
 """
 
@@ -48,7 +54,11 @@ class Ledger:
             os.close(os.open(path, os.O_CREAT | os.O_RDWR, 0o600))
         self._db = sqlite3.connect(path)
         self._db.row_factory = sqlite3.Row
-        self._db.executescript(_SCHEMA)
+        known = self._db.execute("SELECT count(*) FROM sqlite_master").fetchone()[0]
+        if known and self._db.execute("PRAGMA user_version").fetchone()[0] != FORMAT:
+            self._db.close()
+            raise ValueError(f"{path} was made by another version of this tool. Use a new file.")
+        self._db.executescript(_SCHEMA + f"PRAGMA user_version={FORMAT};")
 
     # ---- passing results on -------------------------------------------------------------
 
@@ -75,11 +85,11 @@ class Ledger:
             raise ValueError("this result was withdrawn")
         out = []
         for name in [to] if isinstance(to, str) else to:
-            did, key = secrets.token_hex(8), secrets.token_hex(32)
-            self._run("INSERT INTO deliveries(id,result,recipient,key,since,got) VALUES(?,?,?,?,?,?)",
-                      did, result, name, key, r["n"], 0 if r["in_doubt"] else r["seq"])
+            did, (private, public) = secrets.token_hex(8), _new_key()
+            self._run("INSERT INTO deliveries(id,result,recipient,sign_key,since,got) VALUES(?,?,?,?,?,?)",
+                      did, result, name, private, r["n"], 0 if r["in_doubt"] else r["seq"])
             out.append((name, {"type": "result", "id": did, "from": self.name,
-                               "body": r["body"], "key": key}))
+                               "body": r["body"], "verify_key": public}))
         self._db.commit()
         for name, message in out:
             self._send(name, message)                # a failure here is yours to handle
@@ -126,13 +136,16 @@ class Ledger:
         if not isinstance(m, dict) or not isinstance(m.get("id"), str):
             return "ignored: malformed"
         if m.get("type") == "result":
-            if not all(isinstance(m.get(k), str) for k in ("from", "body", "key")):
+            if not all(isinstance(m.get(k), str) for k in ("from", "body", "verify_key")):
                 return "ignored: malformed"
-            new = self._run("INSERT OR IGNORE INTO results(id,mine,sender,body,key,basis,at) "
-                            "VALUES(?,0,?,?,?,'[]',?)", m["id"], m["from"], m["body"], m["key"],
-                            time.time()).rowcount
+            new = self._run("INSERT OR IGNORE INTO results(id,mine,sender,body,verify_key,sign_key,"
+                            "basis,at) VALUES(?,0,?,?,?,?,'[]',?)", m["id"], m["from"], m["body"],
+                            m["verify_key"], _new_key()[0], time.time()).rowcount
             self._db.commit()
-            return "result" if new else "ignored: duplicate"
+            if not new:
+                return "ignored: duplicate"
+            self._reply(self._result(m["id"]), None)   # a receipt, so the sender learns my key early
+            return "result"
         if m.get("type") == "notice":
             return self._receive_notice(m)
         if m.get("type") == "answer":
@@ -143,7 +156,7 @@ class Ledger:
         r = self._one("SELECT * FROM results WHERE id=? AND mine=0", m["id"])
         if r is None:
             return "ignored: about a result I do not hold"
-        if not _signed(m, r["key"]):
+        if not signed_by(m, r["verify_key"]):
             return "ignored: not from whoever sent me that result"
         c = m.get("correction")
         if not _count(m.get("seq")) or (c is not None and not _correction_ok(c)):
@@ -164,11 +177,13 @@ class Ledger:
 
     def _receive_answer(self, m):
         d = self._one("SELECT * FROM deliveries WHERE id=?", m["id"])
-        if d is None or not _signed(m, d["key"]):
+        # The first answer to a delivery brings the recipient's key. Later ones must match it.
+        if d is None or not signed_by(m, d["verify_key"] or m.get("verify_key")):
             return "ignored: not from an agent I sent that to"
         if not _count(m.get("seq")) or not _count(m.get("n")):
             return "ignored: malformed"
-        self._run("UPDATE deliveries SET got=max(got,?) WHERE id=?", m["seq"], d["id"])
+        self._run("UPDATE deliveries SET got=max(got,?), verify_key=? WHERE id=?",
+                  m["seq"], d["verify_key"] or m["verify_key"], d["id"])
         if m.get("outcome") in OUTCOMES and (       # a repeated old answer cannot replace a newer one
                 m["n"] > d["outcome_n"] or (m["n"] == d["outcome_n"] and d["outcome"] == "too_late")):
             self._run("UPDATE deliveries SET outcome=?, outcome_n=?, note=? WHERE id=?",
@@ -266,12 +281,13 @@ class Ledger:
         for d in self._all("SELECT * FROM deliveries WHERE result=? AND got<?", result, r["seq"]):
             c = json.loads(r["correction"]) if r["n"] > d["since"] else None
             self._try(d["recipient"], _sign({"type": "notice", "id": d["id"], "seq": r["seq"],
-                      "in_doubt": bool(r["in_doubt"]), "correction": c}, d["key"]))
+                      "in_doubt": bool(r["in_doubt"]), "correction": c}, d["sign_key"]))
 
     def _reply(self, r, outcome, note=""):
         r = self._result(r["id"])
         self._try(r["sender"], _sign({"type": "answer", "id": r["id"], "seq": r["seq"],
-                  "n": r["n"], "outcome": outcome, "note": note}, r["key"]))
+                  "n": r["n"], "outcome": outcome, "note": note,
+                  "verify_key": _public(r["sign_key"])}, r["sign_key"]))
 
     def _try(self, to, message):
         try:
@@ -366,18 +382,32 @@ def plain(message):
     return "\n".join(out or ["I rechecked what I sent you and it still holds."])
 
 
-def _mac(m, key):
-    text = json.dumps({k: v for k, v in m.items() if k != "mac"}, sort_keys=True)
-    return hmac.new(key.encode(), text.encode(), hashlib.sha256).hexdigest()
+def signed_by(message, verify_key):
+    """True if whoever holds the private half of verify_key signed exactly this message.
 
-def _sign(m, key):
-    return {**m, "mac": _mac(m, key)}
-
-def _signed(m, key):
+    Anyone who has the original delivery can check a notice this way, against the delivery's
+    verify_key. It shows that the holder of that key wrote the words. It does not show who that
+    is, that the words are true, or that anyone acted on them.
+    """
     try:
-        return hmac.compare_digest(str(m.get("mac")).encode(), _mac(m, key).encode())
-    except (TypeError, ValueError):
+        Ed25519PublicKey.from_public_bytes(bytes.fromhex(verify_key)).verify(
+            bytes.fromhex(message["sig"]), _text(message))
+        return True
+    except (InvalidSignature, KeyError, TypeError, ValueError):
         return False
+
+def _text(m):
+    return json.dumps({k: v for k, v in m.items() if k != "sig"}, sort_keys=True).encode()
+
+def _sign(m, private):
+    return {**m, "sig": Ed25519PrivateKey.from_private_bytes(bytes.fromhex(private)).sign(_text(m)).hex()}
+
+def _public(private):
+    return Ed25519PrivateKey.from_private_bytes(bytes.fromhex(private)).public_key().public_bytes_raw().hex()
+
+def _new_key():
+    private = Ed25519PrivateKey.generate().private_bytes_raw().hex()
+    return private, _public(private)
 
 def _count(x):
     return isinstance(x, int) and not isinstance(x, bool) and 0 <= x < 2**53

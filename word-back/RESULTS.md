@@ -2,6 +2,8 @@
 
 **Short version.** When the wording of a request showed what it rested on, a public correction worked as well as the tool, and once better. When the wording did not show it, agents reading the public correction went ahead with 4 of 6 wrong steps. With the tool, none of 6 went ahead. This is one model family and very few runs.
 
+The model tests below were run with v0.1. Version 0.2 changed how messages are signed, not what an agent is shown, and the saved prompts come out the same.
+
 ## What was tested
 
 An AI model played each agent in a chain: survey, analyst, planner, desk. Survey's result turned out to be wrong after everyone had built on it. There were 22 model turns. Every prompt and reply is in `model-test/transcripts/`, and `model-test/run.py` and `opaque.py` build the prompts.
@@ -50,7 +52,7 @@ Differences seen, one run each:
 
 ## What the unit tests show
 
-24 scripted tests cover delivery, repeats, lost messages, forged and altered notices, floods, circles, late recipients and acts already carried out. They show that the plumbing works. They say nothing about how a model behaves.
+29 scripted tests cover delivery, repeats, lost messages, forged and altered notices, floods, circles, late recipients and acts already carried out. They show that the plumbing works. They say nothing about how a model behaves.
 
 ## Limits of this test
 
