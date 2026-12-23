@@ -38,6 +38,8 @@ me.resend()              # on a timer: tries again for anyone who has not confir
 
 Run `python3 demo.py` for the whole story in one page. Run `python3 -m unittest` for the tests.
 
+For the OpenAI Agents SDK, see `examples/openai-agents/`. It has the glue code, a working example with three agents, and tests that need no API key.
+
 ## How it behaves
 
 **Doubt travels by itself. New facts do not.** When a result is corrected, everything built on it is marked "in doubt" at once, however many steps away. A new figure moves on only when the agent holding it has redone its own work. This lets a far-off agent stop in time, and keeps a wrong or forged correction from rewriting everyone's figures.

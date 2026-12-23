@@ -47,6 +47,13 @@ class Chain(unittest.TestCase):
         for l, r in ((self.a, self.r1), (self.b, self.r2), (self.c, self.r3)):
             self.assertEqual(l.outstanding(r), {})
 
+    def test_a_held_result_keeps_its_correction_after_the_answer(self):
+        self.assertIsNone(self.b.held()[0]["correction"])
+        self.a.correct(self.r1, "miscounted", now="80 units")
+        self.b.stands(self.r2); self.b.answer(held(self.b), "unaffected")
+        self.assertEqual(self.b.open_notices(), [])
+        self.assertEqual(self.b.held()[0]["correction"]["now"], "80 units")
+
     def test_cannot_answer_while_own_work_is_unsettled(self):
         self.a.correct(self.r1, "miscounted", now="41 units")
         with self.assertRaises(Unsettled): self.b.answer(held(self.b), "redone")

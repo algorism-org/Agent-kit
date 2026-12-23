@@ -50,7 +50,7 @@ Differences seen, one run each:
 
 ## What the unit tests show
 
-23 scripted tests cover delivery, repeats, lost messages, forged and altered notices, floods, circles, late recipients and acts already carried out. They show that the plumbing works. They say nothing about how a model behaves.
+24 scripted tests cover delivery, repeats, lost messages, forged and altered notices, floods, circles, late recipients and acts already carried out. They show that the plumbing works. They say nothing about how a model behaves.
 
 ## Limits of this test
 

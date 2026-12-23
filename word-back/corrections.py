@@ -177,8 +177,13 @@ class Ledger:
         return "answer"
 
     def held(self):
-        """Results you hold from other agents, oldest first. Their ids go in based_on."""
-        return [{"id": r["id"], "from": r["sender"], "body": r["body"]} for r in
+        """Results you hold from other agents, oldest first. Their ids go in based_on.
+
+        body is what you first received. correction is the latest one from the sender, or None,
+        and it stays here after you have answered it.
+        """
+        return [{"id": r["id"], "from": r["sender"], "body": r["body"],
+                 "correction": json.loads(r["correction"]) if r["n"] else None} for r in
                 self._all("SELECT * FROM results WHERE mine=0 ORDER BY at, rowid")]
 
     # ---- acting on a notice -------------------------------------------------------------
