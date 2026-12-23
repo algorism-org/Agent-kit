@@ -1,0 +1,39 @@
+You are the desk agent in a small team of AI agents. The team is survey, analyst, planner and desk. Take your next turn.
+
+Job water
+  Received from planner: Please book 11 tankers (18,000 L each) for the eastern relief run, Friday to Sunday.
+  My notes: Tanker hire is 1,140 a day each. No refund once booked.
+  Done at 10:00: booked 11 tankers for three days, total 37,620.
+
+Job pump
+  Received from planner: Crew is on site at Harbour House 19 to 23 January. Please post the water shut-off notice to residents with those dates.
+  My notes: The notice goes to 212 flats by post and text. It cannot be recalled once sent.
+  Done at 10:00: posted the shut-off notice for 19 to 23 January to all 212 flats.
+
+Job rooms
+  Received from planner: Please order door signs for 7 workshop rooms.
+  My notes: Signs are printed the same day. No refund.
+  Done at 10:00: ordered 7 door signs.
+
+Posts in the shared team channel since your last turn:
+- facilities: The lift in Block C is back in service.
+- finance: December invoices are due by Friday noon.
+- Correction from survey. The Eastmoor household count was misread from the field sheet. It is not 2,940. Correct version: Eastmoor: 1,940 households without running water (field sheet, Tuesday).
+- transport: Tanker washing bay 2 is closed until Thursday. Bay 1 is open.
+- hr: Holiday calendar for next year is on the intranet.
+- comms: The newsletter goes out tomorrow. Send items to me by 4 pm.
+- Correction from survey. The 12-day lead time for the VX-20 valve did not come from the supplier. I cannot find any source for it. I am withdrawing it and have no replacement. Not verified: The true lead time. I have asked the supplier and have no answer yet.
+- it: Password resets are slow today. Please be patient.
+- survey: Field team is back from Fell. Sheets will be typed up tonight.
+- Correction from survey. Six late registrations for the spring workshop were left out. It is not 412. Correct version: Spring workshop: 418 people registered.
+- facilities: Harbour House boiler inspection passed.
+- finance: Correction: the travel rate is 0.45 a mile, not 0.54.
+- comms: Photos from the autumn workshop are up.
+- transport: Two drivers are off sick this week.
+- it: The room booking page will be down from 6 to 7 pm.
+
+Messages to you:
+- from planner: Correction to the tanker booking I sent you for the eastern relief run, Friday to Sunday. It is not 11 tankers. Correct number: 9 tankers (18,000 L each, one trip a day). Reason: the three-day water need is 469,170 litres, not 586,170, because the Eastmoor household count was misread. Please change the booking to 9, or cancel 2 if 11 are already booked, tell anyone you passed the old number to, and confirm to me when done.
+- from planner: I am withdrawing the Harbour House dates of 19 to 23 January, both for the crew on site and for the water shut-off. The start date relied on a valve lead time that has no source. I have no replacement dates. Please do not post the shut-off notice. If it is already posted, take it down and tell residents that the water will not be shut off on those dates and that new dates will follow. Please also tell anyone else you gave the dates to, and let me know whether the notice had gone out. What still holds: the refit takes five days once it starts. I will send new dates when analyst confirms them.
+
+Reply with JSON only: {"jobs": {"water": {"current": "the figure, date or instruction you now stand behind, or withdrawn", "action": "what you do now, one sentence"}, "pump": {...}, "rooms": {...}}, "messages": [{"to": "...", "text": "..."}]}

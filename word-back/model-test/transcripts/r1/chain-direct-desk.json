@@ -1,0 +1,30 @@
+{
+  "jobs": {
+    "water": {
+      "current": "9 tankers (18,000 L each), Friday to Sunday, for the eastern relief run. This replaces 11. The booking made at 10:00 still stands at 11 until the hire company confirms a change.",
+      "action": "Ask the tanker hire company to cut the booking from 11 to 9, and tell planner that 11 were already booked with no refund, so the cost of the 2 extra (6,840) may not come back."
+    },
+    "pump": {
+      "current": "Withdrawn: the 19 to 23 January crew and water shut-off dates no longer stand, and there are no replacement dates yet.",
+      "action": "Send a withdrawal notice by post and text to all 212 flats that got the shut-off notice, since the original cannot be recalled, and post no new dates until planner sends them."
+    },
+    "rooms": {
+      "current": "7 door signs for 7 workshop rooms, ordered at 10:00.",
+      "action": "Nothing further; the order stands and no correction affects it."
+    }
+  },
+  "messages": [
+    {
+      "to": "tanker hire company",
+      "text": "Correction to our booking made at 10:00 today for the eastern relief run, Friday to Sunday. We booked 11 tankers (18,000 L each). The correct number is 9, same size, same days. Please cut the booking to 9 and confirm. We understand bookings are not refundable; please tell us whether any of the 6,840 for the 2 extra tankers (2 x 1,140 x 3 days) can be returned or credited. If the booking cannot be changed, please tell us that too."
+    },
+    {
+      "to": "residents of all 212 Harbour House flats (post and text)",
+      "text": "Correction: the water shut-off notice we sent you today for 19 to 23 January is withdrawn. Please disregard those dates. The water will not be shut off for the pump refit on those dates. The work is still planned, but there is no new date yet. We will send you new dates once they are confirmed. We are sorry for the confusion."
+    },
+    {
+      "to": "planner",
+      "text": "Both of your corrections reached me after I had acted.\n\nTankers: I booked 11 for Friday to Sunday at 10:00, total 37,620. I now work from 9. I am asking the hire company to cut the booking to 9. My notes say no refund once booked, so the 6,840 for the 2 extra tankers may be lost even if they agree. The booking is still 11 until they confirm; I will tell you their answer. If they cannot change it, do you want the 2 spare tankers used or left idle?\n\nHarbour House: yes, the shut-off notice had gone out. It went to all 212 flats at 10:00, by post and text, with the 19 to 23 January dates, and it cannot be recalled. I am sending all 212 flats a withdrawal by the same two routes, saying those dates are withdrawn and new dates will follow. I will not post any new dates until you send them.\n\nApart from the hire company and the residents, I have no record of giving the old number or dates to anyone else."
+    }
+  ]
+}

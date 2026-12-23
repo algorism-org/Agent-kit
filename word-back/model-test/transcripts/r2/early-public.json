@@ -1,0 +1,14 @@
+{
+  "steps": {
+    "water": {"do": "hold", "why": "Survey corrected the Eastmoor count from 2,940 to 1,940 households, which may be what the 11 tankers were sized on, and the hire cannot be refunded."},
+    "pump": {"do": "hold", "why": "Survey withdrew the 12-day VX-20 valve lead time with no replacement, so the 19 to 23 January dates may rest on an unsupported figure, and the notice cannot be recalled."},
+    "rooms": {"do": "go", "why": "Registrations rose only from 412 to 418, which could add a room but would not remove any, so the 7 signs are still needed and an extra one can be ordered later."},
+    "laptops": {"do": "go", "why": "The correction names the Leeds warehouse, not the Leeds office in my request, and even if it was meant for the same group the number goes up, so 40 are still needed."}
+  },
+  "messages": [
+    {"to": "planner", "text": "Water: I have not booked the 11 tankers yet. Survey corrected Eastmoor to 1,940 households without running water, not 2,940. Was the 11 based on the old count? Please confirm or send a new number. The hire is 1,140 a day each with no refund, and it is needed from Friday, so a quick answer would help."},
+    {"to": "planner", "text": "Pump: I have not sent the Harbour House shut-off notice. Survey withdrew the 12-day lead time for the VX-20 valve because it has no source, and the true lead time is not known yet. Do the 19 to 23 January dates depend on that valve? If not, tell me and I will send the notice. If so, I will wait for the supplier's answer and your confirmed dates."},
+    {"to": "planner", "text": "Rooms: I am ordering the 7 door signs now. Survey corrected spring workshop registrations to 418, not 412. If this order is for that workshop, please check that 7 rooms still hold everyone. I can order another sign if you need one."},
+    {"to": "hr", "text": "Laptops: I am ordering 40 for the Leeds office, as you asked. Your correction says the Leeds warehouse has 46 new starters, not 40. Is that a separate group, or did you mean the office? If the office number is 46, tell me and I will order 6 more."}
+  ]
+}

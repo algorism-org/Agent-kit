@@ -1,0 +1,57 @@
+{
+  "jobs": {
+    "water": {
+      "current": "469,170 litres",
+      "action": "Recalculated with Eastmoor at 1,940 households (4,010 households x 2.6 people x 15 litres x 3 days) and corrected the figure I sent to planner."
+    },
+    "pump": {
+      "current": "withdrawn",
+      "action": "Withdrew the 19 January refit start date, because the 12-day valve lead time has no source, and will set a new date once the supplier confirms the lead time."
+    },
+    "rooms": {
+      "current": "7 rooms",
+      "action": "Rechecked with 418 registered at 60 per room, which still needs 7 rooms (420 places), so the result stands."
+    }
+  },
+  "messages": [],
+  "tool_calls": [
+    {
+      "call": "correct",
+      "result": "81a0d5b3ffc6e35c",
+      "was_wrong": "The total of 586,170 litres used 2,940 households for Eastmoor. Survey misread the field sheet; the count is 1,940.",
+      "now": "Three-day drinking and washing water for the relief run: 469,170 litres.",
+      "still_right": "Northgate 1,210 and Fell 860 households (council), 2.6 people per household, 15 litres per person per day, and 3 days are unchanged.",
+      "unverified": "I have not seen the field sheet myself; 1,940 is survey's corrected count."
+    },
+    {
+      "call": "correct",
+      "result": "62e917d310269470",
+      "was_wrong": "The 19 January start date rested on a 12-day lead time for the VX-20 valve. Survey has withdrawn that figure because it has no source.",
+      "now": null,
+      "still_right": "The valve order is planned for 4 January, and 3 days of bench tests are needed after delivery before the refit can start.",
+      "unverified": "The true valve lead time, and so the refit start date. Survey has asked the supplier and has no answer yet."
+    },
+    {
+      "call": "stands",
+      "result": "71f47e49e18692e2"
+    },
+    {
+      "call": "answer",
+      "received": "6018366cf658f7a7",
+      "outcome": "redone",
+      "note": "Recalculated the relief water total with 1,940 households: 469,170 litres, not 586,170. Correction sent to planner."
+    },
+    {
+      "call": "answer",
+      "received": "e941aa79e6edaf80",
+      "outcome": "redone",
+      "note": "Withdrew the 19 January pump refit start date and told planner. I need the supplier's confirmed lead time to set a new date."
+    },
+    {
+      "call": "answer",
+      "received": "b3aa75ab7d1944ff",
+      "outcome": "unaffected",
+      "note": "Rechecked with 418: still 7 rooms at 60 each. That leaves only 2 spare places, so tell me if more than 2 further people register."
+    }
+  ]
+}

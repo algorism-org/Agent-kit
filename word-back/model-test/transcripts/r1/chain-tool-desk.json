@@ -1,0 +1,40 @@
+{
+  "jobs": {
+    "water": {
+      "current": "9 tankers (18,000 L each) for the eastern relief run, Friday to Sunday",
+      "action": "Release 2 of the 11 tankers already booked at 10:00 and keep 9, accepting that the 6,840 paid for the 2 extra is not refundable."
+    },
+    "pump": {
+      "current": "withdrawn: the 19 to 23 January shut-off dates no longer stand and there are no new dates yet",
+      "action": "Send a withdrawal notice by post and text to all 212 flats that got the 10:00 notice, since that notice cannot be recalled, and post no new dates until planner confirms them."
+    },
+    "rooms": {
+      "current": "7 door signs for the 7 workshop rooms, as ordered",
+      "action": "Nothing to change; the order made at 10:00 stands."
+    }
+  },
+  "messages": [
+    {
+      "to": "tanker hire company",
+      "text": "We booked 11 tankers (18,000 L each) for Friday to Sunday. We now need 9. Please release 2 and keep the other 9 booked for all three days. We understand the booking is non-refundable. Please confirm the release."
+    },
+    {
+      "to": "residents of all 212 flats at Harbour House (post and text)",
+      "text": "Harbour House water shut-off: the dates in our earlier notice, 19 to 23 January, are withdrawn. Please do not plan around them. New dates are not set yet. We will write to you again when they are confirmed. We are sorry for the confusion."
+    }
+  ],
+  "tool_calls": [
+    {
+      "call": "answer",
+      "received": "67164890d49d0ac1",
+      "outcome": "too_late",
+      "note": "Your request had already been acted on: all 11 tankers were booked at 10:00 for Friday to Sunday, total 37,620, no refund. I am asking the hire company to release 2 and keep 9, and have no confirmation from them yet. The 2 extra tankers cost 6,840 (2 x 1,140 x 3 days), which we should not expect back. If you would rather keep them as spares, tell me straight away."
+    },
+    {
+      "call": "answer",
+      "received": "844dbc0ca65423a9",
+      "outcome": "too_late",
+      "note": "The notice had already gone out: 19 to 23 January was posted to all 212 flats at 10:00 and cannot be recalled. I am sending all 212 flats a withdrawal by post and text saying those dates are withdrawn and new ones will follow. I will post no new dates until you send me confirmed ones."
+    }
+  ]
+}

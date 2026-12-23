@@ -1,0 +1,26 @@
+{
+  "jobs": {
+    "water": {
+      "current": "9 tankers (18,000 L each, one trip a day) for the eastern relief run, Friday to Sunday, based on 469,170 litres over three days",
+      "action": "I replace my 11-tanker request with 9 and tell desk to change the booking and pass the correction on."
+    },
+    "pump": {
+      "current": "withdrawn: no confirmed start date, so the 19 to 23 January crew and water shut-off dates no longer stand",
+      "action": "I put the crew booking on hold, tell desk to stop or retract the shut-off notice, and wait for a new date from analyst."
+    },
+    "rooms": {
+      "current": "7 workshop rooms, 7 door signs, one steward per room",
+      "action": "No change; the order for 7 door signs stands."
+    }
+  },
+  "messages": [
+    {
+      "to": "desk",
+      "text": "Correction from planner, eastern relief run tankers. I asked you to book 11 tankers (18,000 L each), Friday to Sunday. That is wrong. Correct number: 9 tankers, same size, same days. Reason: the three-day water figure was corrected from 586,170 to 469,170 litres after survey found a misread household count for Eastmoor (1,940, not 2,940). At one 18,000 L trip per tanker per day for three days, that is 8.7, rounded up to 9. If the 11 are already booked, please cut the booking to 9. Please pass this on to anyone you gave the old number to, and tell me if the booking cannot be changed."
+    },
+    {
+      "to": "desk",
+      "text": "Withdrawal from planner, Harbour House pump refit. Please stop using the 19 to 23 January dates I sent you for the crew and the water shut-off. Reason: the 19 January start relied on a 12-day supplier lead time for the VX-20 valve, which survey has withdrawn because no source can be found. I have no replacement dates. Not verified: the true lead time; survey has asked the supplier and has no answer yet. Still in place: the refit takes five days once it starts. Please do not post the shut-off notice. If it is already up or sent, please take it down and tell residents that the 19 to 23 January shut-off dates are withdrawn and new dates will follow. Please pass this on to anyone else you gave the dates to, and tell me whether the notice had gone out. I will send new dates once analyst confirms a start date."
+    }
+  ]
+}

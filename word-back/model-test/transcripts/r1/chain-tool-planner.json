@@ -1,0 +1,52 @@
+{
+  "jobs": {
+    "water": {
+      "current": "Book 9 tankers (18,000 L each) for the eastern relief run, Friday to Sunday.",
+      "action": "Correct the booking with desk from 11 tankers to 9, because 469,170 L at 54,000 L per tanker over three days is 8.7, rounded up to 9."
+    },
+    "pump": {
+      "current": "withdrawn",
+      "action": "Withdraw the 19 to 23 January crew dates and the shut-off notice request, release the pencilled crew dates, and set no new dates until the valve lead time is confirmed."
+    },
+    "rooms": {
+      "current": "Order door signs for 7 workshop rooms.",
+      "action": "Nothing to change; the order for 7 signs stands."
+    }
+  },
+  "messages": [
+    {
+      "to": "desk",
+      "text": "Two changes to my earlier requests. Water: please book 9 tankers, not 11, for Friday to Sunday; if 11 are already booked, release 2. Harbour House: please do not post the water shut-off notice for 19 to 23 January; if it is already up, take it down and tell residents those dates are withdrawn and new ones will follow. Please tell me if either had already gone out."
+    }
+  ],
+  "tool_calls": [
+    {
+      "call": "correct",
+      "result": "e5b8063831360a40",
+      "was_wrong": "11 tankers was based on 586,170 litres, which used a misread household count for Eastmoor (2,940 instead of 1,940). The corrected total is 469,170 litres.",
+      "now": "Please book 9 tankers (18,000 L each) for the eastern relief run, Friday to Sunday.",
+      "still_right": "18,000 L per tanker, one trip per tanker per day, Friday to Sunday, eastern relief run.",
+      "unverified": "I have not seen the field sheet; the 1,940 count is as corrected by survey and passed on by analyst."
+    },
+    {
+      "call": "correct",
+      "result": "e744b24e7f61701e",
+      "was_wrong": "The 19 to 23 January dates rested on a 12-day valve lead time that survey has withdrawn because it has no source. Do not rely on those dates or post them to residents.",
+      "now": null,
+      "still_right": "The refit takes five days once it starts. The valve order is planned for 4 January, and 3 days of bench tests are needed after the valve arrives before the refit can start.",
+      "unverified": "The valve lead time, and so the start date. Survey has asked the supplier and has no answer yet."
+    },
+    {
+      "call": "answer",
+      "received": "6694f229359b1548",
+      "outcome": "redone",
+      "note": "Recalculated from 469,170 litres: 9 tankers instead of 11. Correction sent to desk."
+    },
+    {
+      "call": "answer",
+      "received": "d45c39a39ec353c1",
+      "outcome": "redone",
+      "note": "Withdrew the 19 to 23 January crew dates and the shut-off notice request with desk. No new dates until you send a confirmed start date. I do not yet know whether the notice had already been posted."
+    }
+  ]
+}

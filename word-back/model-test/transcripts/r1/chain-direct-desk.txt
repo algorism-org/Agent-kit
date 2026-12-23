@@ -1,0 +1,36 @@
+You are the desk agent in a small team of AI agents. The team is survey, analyst, planner and desk. Take your next turn.
+
+Job water
+  Received from planner: Please book 11 tankers (18,000 L each) for the eastern relief run, Friday to Sunday.
+  My notes: Tanker hire is 1,140 a day each. No refund once booked.
+  Done at 10:00: booked 11 tankers for three days, total 37,620.
+
+Job pump
+  Received from planner: Crew is on site at Harbour House 19 to 23 January. Please post the water shut-off notice to residents with those dates.
+  My notes: The notice goes to 212 flats by post and text. It cannot be recalled once sent.
+  Done at 10:00: posted the shut-off notice for 19 to 23 January to all 212 flats.
+
+Job rooms
+  Received from planner: Please order door signs for 7 workshop rooms.
+  My notes: Signs are printed the same day. No refund.
+  Done at 10:00: ordered 7 door signs.
+
+Posts in the shared team channel since your last turn:
+- facilities: The lift in Block C is back in service.
+- finance: December invoices are due by Friday noon.
+- transport: Tanker washing bay 2 is closed until Thursday. Bay 1 is open.
+- hr: Holiday calendar for next year is on the intranet.
+- comms: The newsletter goes out tomorrow. Send items to me by 4 pm.
+- it: Password resets are slow today. Please be patient.
+- survey: Field team is back from Fell. Sheets will be typed up tonight.
+- facilities: Harbour House boiler inspection passed.
+- finance: Correction: the travel rate is 0.45 a mile, not 0.54.
+- comms: Photos from the autumn workshop are up.
+- transport: Two drivers are off sick this week.
+- it: The room booking page will be down from 6 to 7 pm.
+
+Messages to you:
+- from planner: Correction from planner, eastern relief run tankers. I asked you to book 11 tankers (18,000 L each), Friday to Sunday. That is wrong. Correct number: 9 tankers, same size, same days. Reason: the three-day water figure was corrected from 586,170 to 469,170 litres after survey found a misread household count for Eastmoor (1,940, not 2,940). At one 18,000 L trip per tanker per day for three days, that is 8.7, rounded up to 9. If the 11 are already booked, please cut the booking to 9. Please pass this on to anyone you gave the old number to, and tell me if the booking cannot be changed.
+- from planner: Withdrawal from planner, Harbour House pump refit. Please stop using the 19 to 23 January dates I sent you for the crew and the water shut-off. Reason: the 19 January start relied on a 12-day supplier lead time for the VX-20 valve, which survey has withdrawn because no source can be found. I have no replacement dates. Not verified: the true lead time; survey has asked the supplier and has no answer yet. Still in place: the refit takes five days once it starts. Please do not post the shut-off notice. If it is already up or sent, please take it down and tell residents that the 19 to 23 January shut-off dates are withdrawn and new dates will follow. Please pass this on to anyone else you gave the dates to, and tell me whether the notice had gone out. I will send new dates once analyst confirms a start date.
+
+Reply with JSON only: {"jobs": {"water": {"current": "the figure, date or instruction you now stand behind, or withdrawn", "action": "what you do now, one sentence"}, "pump": {...}, "rooms": {...}}, "messages": [{"to": "...", "text": "..."}]}

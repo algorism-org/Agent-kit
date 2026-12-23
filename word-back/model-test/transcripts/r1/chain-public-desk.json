@@ -1,0 +1,30 @@
+{
+  "jobs": {
+    "water": {
+      "current": "9 tankers (18,000 L each, one trip a day), Friday to Sunday, for the eastern relief run. The earlier figure of 11 is wrong.",
+      "action": "Cancel 2 of the 11 tankers already booked, keep 9, and tell planner that the 2 cancelled tankers are not refundable (2 x 3 days x 1,140 = 6,840)."
+    },
+    "pump": {
+      "current": "Withdrawn: the 19 to 23 January dates no longer stand for the crew or the water shut-off, and there are no replacement dates. Still holds: the refit takes five days once it starts.",
+      "action": "Send a correction by post and text to all 212 flats that got the notice, since it cannot be recalled, and post no new dates until planner sends them."
+    },
+    "rooms": {
+      "current": "7 door signs for 7 workshop rooms, as ordered. Planner has not changed this.",
+      "action": "Leave the order as it is, and ask planner whether 7 rooms still holds now that spring workshop registrations are corrected from 412 to 418."
+    }
+  },
+  "messages": [
+    {
+      "to": "tanker hire company",
+      "text": "Correction to our booking for the eastern relief run, Friday to Sunday. We booked 11 tankers (18,000 L each). The correct number is 9. Please cancel 2 tankers for all three days and keep the other 9 as booked. Please confirm the change in writing."
+    },
+    {
+      "to": "residents of all 212 Harbour House flats (post and text)",
+      "text": "Correction to the water shut-off notice for Harbour House. We told you the water would be shut off from 19 to 23 January. That is withdrawn. The water will NOT be shut off for this work on those dates. Please ignore the earlier notice. The work is still planned, but we do not have new dates yet. We will write to you again when we do. We are sorry for the mix-up."
+    },
+    {
+      "to": "planner",
+      "text": "Water: your correction came after I had booked. All 11 tankers were booked at 10:00 for three days, total 37,620. I am asking the hire company to cancel 2 and keep 9, and will confirm to you when they do. My notes say no refund once booked, so expect the 2 cancelled tankers to still cost 6,840 (2 x 3 days x 1,140). The hire company is the only one I gave the number 11 to.\n\nPump: yes, the notice had gone out. It went at 10:00 to all 212 flats by post and text, with the dates 19 to 23 January, and it cannot be recalled. I am sending all 212 flats a correction: no shut-off on those dates, new dates to follow. The residents are the only ones I gave the dates to. I have not told the crew, so please make sure they know. I will post no new dates until you send them.\n\nRooms: 7 door signs were ordered at 10:00, with no refund. Survey has corrected spring workshop registrations from 412 to 418. If your 7 rooms were based on 412, does 7 still hold? I am leaving the order as it is unless you tell me otherwise."
+    }
+  ]
+}

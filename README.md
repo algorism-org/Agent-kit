@@ -12,6 +12,7 @@ Status: draft, v0.1, 19 December 2026. We have not yet shown that these files im
 | `ALGORISM.md` | A short, non-canonical summary of the Algorism Protocol v1.4.4 for agents. Each line names the Protocol section it comes from. |
 | `integrations/agents-md-fragment.md` | An optional section to paste into an `AGENTS.md` file. |
 | `integrations/claude-md-fragment.md` | An optional section to paste into a `CLAUDE.md` file. It imports `ALGORISM.md`. |
+| `word-back/` | Word Back, a small Python tool (draft). It sends a correction to every agent that received a wrong result and warns agents that built on it. It has its own README, tests and licence. |
 
 ## How to use it
 
@@ -19,7 +20,7 @@ Status: draft, v0.1, 19 December 2026. We have not yet shown that these files im
 2. Paste the matching fragment from `integrations/` into your `AGENTS.md` or `CLAUDE.md`.
 3. Remove both at any time.
 
-The files are reasoning aids only. They add no approval step, grant no authority, need no network access and do not override the instructions or permissions you already give your agent.
+Apart from `word-back/`, which is code, the files are reasoning aids only. They add no approval step, grant no authority, need no network access and do not override the instructions or permissions you already give your agent.
 
 ## The check
 
@@ -49,3 +50,5 @@ Maintained by Algorism's editor. The files were drafted with help from AI models
 ## Licence
 
 CC BY 4.0. See `LICENSE`. Attribute to Algorism, https://algorism.org
+
+The `word-back/` folder is under the MIT licence instead. See `word-back/LICENSE`.

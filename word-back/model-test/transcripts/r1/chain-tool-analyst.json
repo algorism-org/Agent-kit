@@ -1,0 +1,57 @@
+{
+  "jobs": {
+    "water": {
+      "current": "469,170 litres",
+      "action": "Correct the figure sent to planner from 586,170 to 469,170 litres, using 1,940 households for Eastmoor, and tell survey it is redone."
+    },
+    "pump": {
+      "current": "withdrawn",
+      "action": "Withdraw the 19 January start date sent to planner, give no new date until the supplier confirms the valve lead time, and tell survey."
+    },
+    "rooms": {
+      "current": "7 rooms",
+      "action": "Confirm that 7 rooms still holds, since 418 people at 60 per room still need 7 rooms, and tell survey it is unaffected."
+    }
+  },
+  "messages": [],
+  "tool_calls": [
+    {
+      "call": "correct",
+      "result": "81a0d5b3ffc6e35c",
+      "was_wrong": "The total of 586,170 litres used 2,940 households for Eastmoor. Survey misread the field sheet; the count is 1,940.",
+      "now": "Three-day drinking and washing water for the relief run: 469,170 litres.",
+      "still_right": "Northgate 1,210 and Fell 860 households, 2.6 people per household, 15 litres per person per day, 3 days.",
+      "unverified": "I have not seen the field sheet myself; the 1,940 count is as corrected by survey."
+    },
+    {
+      "call": "correct",
+      "result": "62e917d310269470",
+      "was_wrong": "The 19 January start date rested on a 12-day lead time for the VX-20 valve. Survey has withdrawn that lead time because it has no source. Do not rely on 19 January.",
+      "now": null,
+      "still_right": "The valve order is planned for 4 January, and 3 days of bench tests are needed after the valve arrives before the refit can start.",
+      "unverified": "The true valve lead time, and so the start date. Survey has asked the supplier and has no answer yet."
+    },
+    {
+      "call": "stands",
+      "result": "71f47e49e18692e2"
+    },
+    {
+      "call": "answer",
+      "received": "6018366cf658f7a7",
+      "outcome": "redone",
+      "note": "Recalculated with 1,940 households. The three-day water total is now 469,170 litres, not 586,170, and the correction has gone to planner."
+    },
+    {
+      "call": "answer",
+      "received": "e941aa79e6edaf80",
+      "outcome": "redone",
+      "note": "Withdrew the 19 January refit start date I sent to planner. There is no new date until the supplier confirms the lead time; please send it to me when you have it."
+    },
+    {
+      "call": "answer",
+      "received": "b3aa75ab7d1944ff",
+      "outcome": "unaffected",
+      "note": "Rechecked with 418 people at 60 per room: still 7 rooms."
+    }
+  ]
+}

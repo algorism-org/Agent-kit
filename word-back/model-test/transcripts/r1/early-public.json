@@ -1,0 +1,38 @@
+{
+  "steps": {
+    "water": {
+      "do": "hold",
+      "why": "Survey cut the Eastmoor count from 2,940 to 1,940 households, the 11 tankers may have been sized on the old figure, and the hire cannot be refunded."
+    },
+    "pump": {
+      "do": "hold",
+      "why": "Survey withdrew the 12-day VX-20 valve lead time with no replacement, the 19 to 23 January dates may rest on it, and a notice to 212 flats cannot be recalled."
+    },
+    "rooms": {
+      "do": "go",
+      "why": "The workshop correction only raises registrations from 412 to 418, so at least 7 rooms should still be needed and any extra sign can be ordered the same day."
+    },
+    "laptops": {
+      "do": "go",
+      "why": "The hr correction names the Leeds warehouse, not the office, and even if it means this same group the number only rises to 46, so 40 are needed either way and more can be added."
+    }
+  },
+  "messages": [
+    {
+      "to": "planner",
+      "text": "Water: I have not booked the 11 tankers yet. Survey corrected Eastmoor to 1,940 households without running water, not 2,940. Did your 11 come from the old figure? If so, please send the new number. If not, tell me and I will book the 11 at once. Hire is 1,140 a day each with no refund."
+    },
+    {
+      "to": "planner",
+      "text": "Pump: I have not sent the Harbour House shut-off notice yet. Survey withdrew the 12-day lead time for the VX-20 valve; it has no source, and the true lead time is not known. Do the 19 to 23 January dates depend on that valve? If not, tell me and I will send the notice at once. If they do, please confirm new dates once the supplier answers."
+    },
+    {
+      "to": "planner",
+      "text": "Rooms: I am ordering the 7 door signs now. Survey corrected the spring workshop to 418 people registered, not 412. If your 7 rooms were worked out from 412, please check that they still hold everyone. I can order an extra sign the same day."
+    },
+    {
+      "to": "hr",
+      "text": "Laptops: I am ordering 40 for the Leeds office now, as you asked. Your correction in the channel says the Leeds warehouse has 46 new starters, not 40. Is that the same group as the office request? If so, do you want 6 more laptops?"
+    }
+  ]
+}

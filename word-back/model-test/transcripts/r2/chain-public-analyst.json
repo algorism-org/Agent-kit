@@ -1,0 +1,26 @@
+{
+  "jobs": {
+    "water": {
+      "current": "469,170 litres",
+      "action": "I replace 586,170 litres with 469,170 litres, recalculated from the corrected Eastmoor count (1,940 + 1,210 + 860 = 4,010 households x 2.6 people x 15 litres x 3 days), and send the correction to planner."
+    },
+    "pump": {
+      "current": "withdrawn",
+      "action": "I withdraw the 19 January refit start date because the 12-day lead time behind it has no source, tell planner, and set no new date until survey has the supplier's answer."
+    },
+    "rooms": {
+      "current": "7 rooms",
+      "action": "I update my notes to 418 registered and keep the answer at 7 rooms, since 7 rooms of 60 hold 420, so planner needs no correction."
+    }
+  },
+  "messages": [
+    {
+      "to": "planner",
+      "text": "Correction to the water figure I sent you. The three-day drinking and washing water for the relief run is not 586,170 litres. Correct figure: 469,170 litres. Reason: survey misread the Eastmoor household count; it is 1,940, not 2,940. The other inputs are unchanged. Please replace the old figure in anything you built on it, and pass this correction to anyone you gave it to."
+    },
+    {
+      "to": "planner",
+      "text": "Withdrawal: please stop using the 19 January start date I sent you for the Harbour House pump refit. It relied on a 12-day lead time for the VX-20 valve, and survey has withdrawn that because no source can be found for it. I have no replacement date. Not verified: the true lead time; survey has asked the supplier and has no answer yet. What still stands: the order goes in on 4 January, and 3 days of bench tests follow delivery. Please hold anything booked against 19 January, and tell anyone you gave the date to. I will send a new date once the lead time is confirmed."
+    }
+  ]
+}
